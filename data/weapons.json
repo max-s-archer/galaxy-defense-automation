@@ -1,0 +1,169 @@
+{
+    "review_status": "draft",
+    "source": "https://gd-community.fun/db/turrets",
+    "damage_types": [
+        "physical",
+        "energy",
+        "force-field",
+        "fire",
+        "electric"
+    ],
+    "weapons": [
+        {
+            "id": "aeroblast",
+            "damage_type": "physical",
+            "names": {
+                "en": "Aeroblast",
+                "zh-Hant": "高射轟"
+            },
+            "attack": {
+                "en": "Fires shells at the nearest enemy, causing impact damage and cone-shaped explosion damage.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/aeroblast"
+        },
+        {
+            "id": "guardian",
+            "damage_type": "physical",
+            "names": {
+                "en": "Guardian",
+                "zh-Hant": "守護者"
+            },
+            "attack": {
+                "en": "Its two hand cannons fire bullets that deal single-target damage.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/guardian"
+        },
+        {
+            "id": "railgun",
+            "damage_type": "physical",
+            "names": {
+                "en": "Railgun",
+                "zh-Hant": "穿甲炮"
+            },
+            "attack": {
+                "en": "Fires piercing shells at the nearest enemy, causing impact damage.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/railgun"
+        },
+        {
+            "id": "beam",
+            "damage_type": "energy",
+            "names": {
+                "en": "Beam",
+                "zh-Hant": "聚能鐳射炮"
+            },
+            "attack": {
+                "en": "Fires a curved beam that deals continuous single-target damage.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/beam"
+        },
+        {
+            "id": "laser",
+            "damage_type": "energy",
+            "names": {
+                "en": "Laser",
+                "zh-Hant": "貫穿鐳射塔"
+            },
+            "attack": {
+                "en": "Releases a piercing laser that deals damage over time to enemies in its path.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/laser"
+        },
+        {
+            "id": "disruption-drone",
+            "damage_type": "force-field",
+            "names": {
+                "en": "Disruption Drone",
+                "zh-Hant": "干擾型無人機"
+            },
+            "attack": {
+                "en": "Summons a drone that creates a horizontal slow field, dealing damage over time and dispelling invisibility.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/disruption-drone"
+        },
+        {
+            "id": "gravity-vortex-gun",
+            "damage_type": "force-field",
+            "names": {
+                "en": "Gravity Vortex Gun",
+                "zh-Hant": "反重力裝置"
+            },
+            "attack": {
+                "en": "Releases a gravitational field that deals damage and pulls enemies along its path.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/gravity-vortex-gun"
+        },
+        {
+            "id": "hive",
+            "damage_type": "force-field",
+            "names": {
+                "en": "Hive",
+                "zh-Hant": "蜂巢"
+            },
+            "attack": {
+                "en": "Deploys multiple wasps to track and attack enemies.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/hive"
+        },
+        {
+            "id": "firewheel-drone",
+            "damage_type": "fire",
+            "names": {
+                "en": "Firewheel Drone",
+                "zh-Hant": "火輪型無人機"
+            },
+            "attack": {
+                "en": "Releases a drone that deals continuous area damage, bounces off walls, and can dispel invisibility.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/firewheel-drone"
+        },
+        {
+            "id": "sky-guard",
+            "damage_type": "fire",
+            "names": {
+                "en": "Sky Guard",
+                "zh-Hant": "燃爆炮"
+            },
+            "attack": {
+                "en": "Fires missiles that deal impact and explosion damage.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/sky-guard"
+        },
+        {
+            "id": "teslacoil",
+            "damage_type": "electric",
+            "names": {
+                "en": "Teslacoil",
+                "zh-Hant": "電磁炮"
+            },
+            "attack": {
+                "en": "Attacks enemies close to the turret and deals explosion damage on hit.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/teslacoil"
+        },
+        {
+            "id": "thunderbolt",
+            "damage_type": "electric",
+            "names": {
+                "en": "Thunderbolt",
+                "zh-Hant": "雷電發生器"
+            },
+            "attack": {
+                "en": "Releases a thunderbolt that deals damage to enemies in a vertical line.",
+                "zh-Hant": null
+            },
+            "source": "https://gd-community.fun/db/turrets/thunderbolt"
+        }
+    ]
+}

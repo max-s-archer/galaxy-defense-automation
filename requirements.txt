@@ -1,1 +1,6 @@
 opencv-python-headless>=4.10,<5
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.19.2
+pyclipper==1.3.0.post6
+PyYAML==6.0.3
+six==1.17.0

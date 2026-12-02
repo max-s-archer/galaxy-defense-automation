@@ -46,8 +46,13 @@
 ```
 
 计划支持的伤害类型为 `physical`、`energy`、`force-field`、`fire` 和 `electric`。
-本地武器数据库会把识别到的新武器卡映射到这些类型。英文武器资料来自
-<https://gd-community.fun/db/turrets>，繁体中文卡名仍需对照游戏画面核对。
+本地武器数据库已记录已解锁武器的英文名称及其伤害类型。在实现实时偏好选择前，可以先离线识别截图：
+
+```sh
+.venv/bin/python scripts/identify_weapons.py samples/battle_three_cards_1_en.png
+```
+
+脚本只读取带 New 标记的卡片标题，并与武器库精确匹配。技能卡不会因为标题中包含武器名称而被当成武器。新武器标题无法确认时输出 `unknown`。`--prefer` 和 `--avoid` 尚未实现。
 
 `--prefer` 在现有卡片优先级内提高对应新武器的排序，`--avoid` 则降低对应新武器的排序。两个参数都可以重复使用。无法识别的卡片仍然不点击。
 

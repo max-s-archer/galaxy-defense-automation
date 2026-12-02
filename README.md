@@ -51,9 +51,16 @@ that boosts physical damage and reduces electric damage:
 ```
 
 The planned damage types are `physical`, `energy`, `force-field`, `fire`, and `electric`.
-A local weapon database will map recognized new-weapon cards to these types. The community
-turret index at <https://gd-community.fun/db/turrets> supplies the English weapon data.
-Traditional Chinese card names still require verification against the game.
+The local weapon database maps unlocked English weapon names to these types. Offline
+identification is available before the live preference options:
+
+```sh
+.venv/bin/python scripts/identify_weapons.py samples/battle_three_cards_1_en.png
+```
+
+The command reads titles only on cards marked New and matches them exactly. A skill card is
+not treated as a weapon merely because its title contains a weapon name. An unreadable new
+weapon is reported as `unknown`. `--prefer` and `--avoid` are not implemented yet.
 
 `--prefer` raises matching new weapons within the existing card-priority rules.
 `--avoid` lowers matching new weapons. Either option may be repeated. Unrecognized cards
