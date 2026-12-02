@@ -60,11 +60,12 @@ identification is available before the live preference options:
 
 The command reads titles only on cards marked New and matches them exactly. A skill card is
 not treated as a weapon merely because its title contains a weapon name. An unreadable new
-weapon is reported as `unknown`. `--prefer` and `--avoid` are not implemented yet.
+weapon is reported as `unknown`.
 
-`--prefer` raises matching new weapons within the existing card-priority rules.
-`--avoid` lowers matching new weapons. Either option may be repeated. Unrecognized cards
-still produce no tap.
+`--prefer` and `--avoid` are now active for identified new weapons. They accept the damage
+types above and may be repeated. A preferred weapon is chosen when it is offered. If none is
+offered, other new weapons rank below ordinary cards instead of being selected as substitutes.
+Avoided weapons also rank below ordinary cards. Purple, combination, and chain cards remain higher.
 
 Challenge-mode failure does not yet match the existing `battle_lost` screen. Phase 3 will
 add that result screen so `--stop-on-result` can exit after a confirmed challenge loss.

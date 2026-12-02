@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
-from preview_choice import classify_cards
+from card_selection import classify_cards
 
 
 ROOT = Path(__file__).parents[1]
@@ -30,10 +30,11 @@ def ocr_engine():
 
 def read_title(image, x):
     frame = cv2.resize(image, (466, 1000), interpolation=cv2.INTER_AREA)
-    crop = frame[414:458, x - 62:x + 62]
+    crop = frame[408:470, x - 62:x + 62]
     crop = cv2.resize(crop, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
     result, _ = ocr_engine()(crop)
-    return " ".join(item[1] for item in result or []).strip()
+    lines = [item[1] for item in result or [] if item[1].casefold() != "new"]
+    return " ".join(lines).strip()
 
 
 def identify(image):
