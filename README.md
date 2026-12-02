@@ -39,12 +39,36 @@ If any category is uncertain, neither command taps.
 When the phone is on the battle start page, the script recognizes the `開始戰鬥` button as
 `battle_ready` and taps it once. It then waits for the battle screen before handling cards.
 
+## Phase 3 (planned)
+
+Phase 3 adds daily damage preferences and challenge-mode failure handling.
+
+Use repeatable command options instead of editing the script for each daily rule. For a day
+that boosts physical damage and reduces electric damage:
+
+```sh
+.venv/bin/python scripts/run_step.py --loop --prefer physical --avoid electric
+```
+
+The planned damage types are `physical`, `energy`, `force-field`, `fire`, and `electric`.
+A local weapon database will map recognized new-weapon cards to these types. The community
+turret index at <https://gd-community.fun/db/turrets> supplies the English weapon data.
+Traditional Chinese card names still require verification against the game.
+
+`--prefer` raises matching new weapons within the existing card-priority rules.
+`--avoid` lowers matching new weapons. Either option may be repeated. Unrecognized cards
+still produce no tap.
+
+Challenge-mode failure does not yet match the existing `battle_lost` screen. Phase 3 will
+add that result screen so `--stop-on-result` can exit after a confirmed challenge loss.
+A challenge-failure screenshot is still required before implementation.
+
 ## Project status
 
 Phase 1 has passed device validation. Phase 2 is in progress. The author completed a full
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
-recognition and automatic battle start are ready for device testing.
+recognition and automatic battle start are ready for device testing. Phase 3 is planned.
 
 ## Capture one screenshot
 
