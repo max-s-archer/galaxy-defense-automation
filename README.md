@@ -92,10 +92,17 @@ preferred values. Preferences do not reorder purple, combination, and chain card
 
 If the number cannot be read or the stage has no entry, the script starts the battle without
 guessing a preference and without stopping. Phase 4 does not select stages, navigate the stage
-map, calculate damage or card value, or add challenge stages to the file.
+map, calculate damage or card value, or add challenge stages to the stage file.
 
-Normal and elite start screenshots are still needed before implementation, to confirm the number's
-position, its text, and how the two modes are distinguished.
+Saved normal and elite start screens identify both the mode and stage number. Offline
+identification is available before the live preference lookup:
+
+```sh
+.venv/bin/python scripts/identify_stage.py samples/battle_ready_normal_15_en.png
+```
+
+The command prints `normal 15` or `elite 8` when the title and selected mode agree. It prints
+`unknown` for any other screen, including challenge mode. It does not read stage preferences or tap.
 
 ## Project status
 
@@ -103,7 +110,8 @@ Phase 1 has passed device validation. Phase 2 is in progress. The author complet
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
-Phase 4 is planned and has not started.
+Phase 4 is planned. Offline stage identification is ready for review and is not connected
+to live play.
 
 ## Capture one screenshot
 
