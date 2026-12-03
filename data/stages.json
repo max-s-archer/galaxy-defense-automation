@@ -152,10 +152,12 @@
             "mode": "normal",
             "number": 15,
             "prefer": [
-
+                "physical",
+                "energy"
             ],
             "avoid": [
-
+                "fire",
+                "force-field"
             ]
         },
         {
