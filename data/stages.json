@@ -95,10 +95,11 @@
             "mode": "normal",
             "number": 10,
             "prefer": [
-
+                "drone"
             ],
             "avoid": [
-
+                "physical",
+                "energy"
             ]
         },
         {
@@ -115,10 +116,12 @@
             "mode": "normal",
             "number": 12,
             "prefer": [
-
+                "physical",
+                "force-field",
+                "fire"
             ],
             "avoid": [
-
+                "energy"
             ]
         },
         {
@@ -219,7 +222,10 @@
             "mode": "elite",
             "number": 7,
             "prefer": [
-
+                "fire",
+                "physical",
+                "electric",
+                "force-field"
             ],
             "avoid": [
 

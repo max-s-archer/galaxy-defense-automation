@@ -115,8 +115,8 @@ Phase 1 has passed device validation. Phase 2 is in progress. The author complet
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
-Phase 4 is in progress. Stage preferences load when a battle starts. Normal stage 14 passed
-device testing; the other entries are empty.
+Phase 4 is complete. Stage identification and saved preferences passed device testing,
+including consecutive stages and elite stages. Command overrides are verified offline.
 
 ## Capture one screenshot
 
