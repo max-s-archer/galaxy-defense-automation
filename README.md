@@ -73,7 +73,7 @@ After two consecutive confirmations, `--stop-on-result` exits. A separate challe
 screenshot has not been captured, but its gold title matches the validated victory screen and
 its Back button matches the validated challenge-failure screen.
 
-## Phase 4 (planned): stage preferences
+## Phase 4: stage preferences
 
 Phase 4 reads the stage number on a normal or elite battle-start screen and applies preferences
 maintained by the author. Challenge mode continues to use only the current command options.
@@ -102,7 +102,12 @@ identification is available before the live preference lookup:
 ```
 
 The command prints `normal 15` or `elite 8` when the title and selected mode agree. It prints
-`unknown` for any other screen, including challenge mode. It does not read stage preferences or tap.
+`unknown` for any other screen, including challenge mode. It does not tap.
+
+During `--loop`, each new battle-start screen reads `data/stages.json`. Normal stage 14 prefers
+`physical`, `fire`, and `energy`, and avoids `electric`. Empty entries do not change card
+priority. Command options replace the saved rule for that run. Start polling on the stage screen
+so the rule is known before the first card choice. Challenge mode never matches this file.
 
 ## Project status
 
@@ -110,8 +115,8 @@ Phase 1 has passed device validation. Phase 2 is in progress. The author complet
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
-Phase 4 is planned. Offline stage identification is ready for review and is not connected
-to live play.
+Phase 4 is in progress. Stage preferences load when a battle starts. Normal stage 14 passed
+device testing; the other entries are empty.
 
 ## Capture one screenshot
 

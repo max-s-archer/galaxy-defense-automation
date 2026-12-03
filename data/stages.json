@@ -1,0 +1,239 @@
+{
+    "review_status": "draft",
+    "stages": [
+        {
+            "mode": "normal",
+            "number": 1,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 2,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 3,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 4,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 5,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 6,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 7,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 8,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 9,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 10,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 11,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 12,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 13,
+            "prefer": [
+                "fire",
+                "energy",
+                "electric"
+            ],
+            "avoid": [
+                "force-field"
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 14,
+            "prefer": [
+                "physical",
+                "fire",
+                "energy"
+            ],
+            "avoid": [
+                "electric"
+            ]
+        },
+        {
+            "mode": "normal",
+            "number": 15,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 1,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 2,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 3,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 4,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 5,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 6,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 7,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        },
+        {
+            "mode": "elite",
+            "number": 8,
+            "prefer": [
+
+            ],
+            "avoid": [
+
+            ]
+        }
+    ]
+}

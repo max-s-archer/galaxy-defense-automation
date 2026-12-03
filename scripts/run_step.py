@@ -12,6 +12,7 @@ import numpy as np
 from capture_screen import capture_png
 from detect_screen import FIVE_CENTERS, detect_with_slots
 from card_selection import choose_identified, classify_cards
+from identify_stage import read_stage, resolve_preferences
 from identify_weapons import identify, preference_choices
 
 
@@ -74,12 +75,15 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
     previous_state = None
     reported_result = None
     start_sent = False
+    active_prefer, active_avoid = set(prefer), set(avoid)
     while True:
         state, image, slots = observe()
         round_number += 1
         print(f"[poll {round_number}] {state}", flush=True)
         if state in ("battle_won", "battle_lost"):
             start_sent = False
+            if not prefer and not avoid:
+                active_prefer, active_avoid = set(), set()
             if state == previous_state and state != reported_result:
                 print(f"Result: {state}", flush=True)
                 reported_result = state
@@ -89,7 +93,10 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
             repeats = wait_frames = 0
         elif state == "battle_ready":
             if not start_sent:
-                act(state, image, dry_run, slots, prefer, avoid)
+                active_prefer, active_avoid, message = resolve_preferences(
+                    read_stage(image), prefer, avoid)
+                print(message, flush=True)
+                act(state, image, dry_run, slots, active_prefer, active_avoid)
                 start_sent = True
             last_action = reported_result = None
             repeats = wait_frames = 0
@@ -108,7 +115,7 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
             wait_frames = 0
             # Back-to-back level-ups can present another choice between polls.
             if state == "three_cards" or state != last_action:
-                act(state, image, dry_run, slots, prefer, avoid)
+                act(state, image, dry_run, slots, active_prefer, active_avoid)
                 last_action = state
                 repeats = 0
             else:
