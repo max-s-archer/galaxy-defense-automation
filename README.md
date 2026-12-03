@@ -39,7 +39,7 @@ If any category is uncertain, neither command taps.
 When the phone is on the battle start page, the script recognizes the `開始戰鬥` button as
 `battle_ready` and taps it once. It then waits for the battle screen before handling cards.
 
-## Phase 3 (planned)
+## Phase 3: damage preferences and challenge results
 
 Phase 3 adds daily damage preferences and challenge-mode failure handling.
 
@@ -50,7 +50,7 @@ that boosts physical damage and reduces electric damage:
 .venv/bin/python scripts/run_step.py --loop --prefer physical --avoid electric
 ```
 
-The planned damage types are `physical`, `energy`, `force-field`, `fire`, and `electric`.
+The damage types are `physical`, `energy`, `force-field`, `fire`, and `electric`.
 The local weapon database maps unlocked English weapon names to these types. Offline
 identification is available before the live preference options:
 
@@ -68,15 +68,16 @@ value is chosen ahead of every other card class when offered. If none is offered
 instead of being selected as substitutes. Avoided values outrank preferred values.
 
 The challenge-failure screen is recognized as `battle_lost`, including its single Back button.
-After two consecutive confirmations, `--stop-on-result` exits. A challenge-victory screenshot
-is still needed before that screen can be validated separately.
+After two consecutive confirmations, `--stop-on-result` exits. A separate challenge-victory
+screenshot has not been captured, but its gold title matches the validated victory screen and
+its Back button matches the validated challenge-failure screen.
 
 ## Project status
 
 Phase 1 has passed device validation. Phase 2 is in progress. The author completed a full
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
-recognition and automatic battle start are ready for device testing. Phase 3 is planned.
+recognition and automatic battle start are ready for device testing. Phase 3 is complete.
 
 ## Capture one screenshot
 
