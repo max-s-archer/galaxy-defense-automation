@@ -42,6 +42,11 @@ def classify_cards(image):
     return [classify(x) for x in (82, 233, 383)]
 
 
+def weapon_keys(weapon):
+    """Return a weapon's damage type and intrinsic traits."""
+    return {weapon["damage_type"], *weapon.get("traits", ())}
+
+
 def choose_identified(entries, prefer=(), avoid=()):
     """Choose from (category, weapon) entries without changing fixed card classes."""
     prefer, avoid = set(prefer), set(avoid)
@@ -50,16 +55,19 @@ def choose_identified(entries, prefer=(), avoid=()):
         if category not in PRIORITY:
             return None
         if category != "new_weapon":
-            ranks.append({"purple": 0, "combo": 1, "chain": 2, "ordinary": 5}[category])
+            ranks.append({"purple": 1, "combo": 2, "chain": 3, "ordinary": 5}[category])
             continue
-        if weapon is None or (prefer and weapon["damage_type"] not in prefer):
-            ranks.append(6)
+        if weapon is None:
+            # Keep the normal new-weapon rank unless a preference requires known weapon data.
+            ranks.append(6 if prefer else 4)
             continue
-        damage_type = weapon["damage_type"]
-        if damage_type in avoid:
+        keys = weapon_keys(weapon)
+        if keys & avoid:
+            ranks.append(7)
+        elif prefer and not keys & prefer:
             ranks.append(6)
-        elif damage_type in prefer:
-            ranks.append(3)
+        elif keys & prefer:
+            ranks.append(0)
         else:
             ranks.append(4)
     return min(range(len(ranks)), key=lambda index: (ranks[index], index))

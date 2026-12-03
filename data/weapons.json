@@ -20,7 +20,10 @@
                 "en": "Fires shells at the nearest enemy, causing impact damage and cone-shaped explosion damage.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/aeroblast"
+            "source": "https://gd-community.fun/db/turrets/aeroblast",
+            "traits": [
+                "explosion"
+            ]
         },
         {
             "id": "guardian",
@@ -33,7 +36,8 @@
                 "en": "Its two hand cannons fire bullets that deal single-target damage.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/guardian"
+            "source": "https://gd-community.fun/db/turrets/guardian",
+            "traits": []
         },
         {
             "id": "railgun",
@@ -46,7 +50,10 @@
                 "en": "Fires piercing shells at the nearest enemy, causing impact damage.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/railgun"
+            "source": "https://gd-community.fun/db/turrets/railgun",
+            "traits": [
+                "piercing"
+            ]
         },
         {
             "id": "beam",
@@ -59,7 +66,8 @@
                 "en": "Fires a curved beam that deals continuous single-target damage.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/beam"
+            "source": "https://gd-community.fun/db/turrets/beam",
+            "traits": []
         },
         {
             "id": "laser",
@@ -72,7 +80,10 @@
                 "en": "Releases a piercing laser that deals damage over time to enemies in its path.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/laser"
+            "source": "https://gd-community.fun/db/turrets/laser",
+            "traits": [
+                "piercing"
+            ]
         },
         {
             "id": "disruption-drone",
@@ -85,7 +96,10 @@
                 "en": "Summons a drone that creates a horizontal slow field, dealing damage over time and dispelling invisibility.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/disruption-drone"
+            "source": "https://gd-community.fun/db/turrets/disruption-drone",
+            "traits": [
+                "drone"
+            ]
         },
         {
             "id": "gravity-vortex-gun",
@@ -98,7 +112,8 @@
                 "en": "Releases a gravitational field that deals damage and pulls enemies along its path.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/gravity-vortex-gun"
+            "source": "https://gd-community.fun/db/turrets/gravity-vortex-gun",
+            "traits": []
         },
         {
             "id": "hive",
@@ -111,7 +126,10 @@
                 "en": "Deploys multiple wasps to track and attack enemies.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/hive"
+            "source": "https://gd-community.fun/db/turrets/hive",
+            "traits": [
+                "summon"
+            ]
         },
         {
             "id": "firewheel-drone",
@@ -124,7 +142,11 @@
                 "en": "Releases a drone that deals continuous area damage, bounces off walls, and can dispel invisibility.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/firewheel-drone"
+            "source": "https://gd-community.fun/db/turrets/firewheel-drone",
+            "traits": [
+                "drone",
+                "explosion"
+            ]
         },
         {
             "id": "sky-guard",
@@ -137,7 +159,10 @@
                 "en": "Fires missiles that deal impact and explosion damage.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/sky-guard"
+            "source": "https://gd-community.fun/db/turrets/sky-guard",
+            "traits": [
+                "explosion"
+            ]
         },
         {
             "id": "teslacoil",
@@ -150,7 +175,10 @@
                 "en": "Attacks enemies close to the turret and deals explosion damage on hit.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/teslacoil"
+            "source": "https://gd-community.fun/db/turrets/teslacoil",
+            "traits": [
+                "explosion"
+            ]
         },
         {
             "id": "thunderbolt",
@@ -163,7 +191,8 @@
                 "en": "Releases a thunderbolt that deals damage to enemies in a vertical line.",
                 "zh-Hant": null
             },
-            "source": "https://gd-community.fun/db/turrets/thunderbolt"
+            "source": "https://gd-community.fun/db/turrets/thunderbolt",
+            "traits": []
         }
     ]
 }

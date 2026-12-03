@@ -23,6 +23,14 @@ def weapons():
     return {item["names"]["en"].casefold(): item for item in data["weapons"]}
 
 
+def preference_choices():
+    """Return damage types and traits accepted by command-line preferences."""
+    data = json.loads((ROOT / "data" / "weapons.json").read_text())
+    choices = set(data["damage_types"])
+    choices.update(trait for weapon in data["weapons"] for trait in weapon.get("traits", ()))
+    return sorted(choices)
+
+
 @lru_cache(maxsize=1)
 def ocr_engine():
     return RapidOCR()

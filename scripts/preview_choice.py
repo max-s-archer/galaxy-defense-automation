@@ -8,9 +8,9 @@ import cv2
 import numpy as np
 
 from capture_screen import capture_png
-from card_selection import DAMAGE_TYPES, choose_identified, classify_cards
+from card_selection import choose_identified, classify_cards
 from detect_screen import detect
-from identify_weapons import identify
+from identify_weapons import identify, preference_choices
 
 
 def main():
@@ -18,11 +18,11 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("image", nargs="?", type=Path)
     source.add_argument("--live", action="store_true", help="preview the phone without tapping")
-    parser.add_argument("--prefer", action="append", default=[], choices=sorted(DAMAGE_TYPES))
-    parser.add_argument("--avoid", action="append", default=[], choices=sorted(DAMAGE_TYPES))
+    parser.add_argument("--prefer", action="append", default=[], choices=preference_choices())
+    parser.add_argument("--avoid", action="append", default=[], choices=preference_choices())
     args = parser.parse_args()
     if set(args.prefer) & set(args.avoid):
-        parser.error("a damage type cannot be both preferred and avoided")
+        parser.error("a preference value cannot be both preferred and avoided")
     try:
         raw = capture_png() if args.live else args.image.read_bytes()
         image = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR) if raw else None

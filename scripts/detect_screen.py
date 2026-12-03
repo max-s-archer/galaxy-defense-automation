@@ -37,9 +37,11 @@ def detect_with_slots(image):
             and coverage(teal, 205, 926, 50, 53) > 0.7):
         return "battle_ready", ()
 
-    # Result screens share a return button and a weapon statistics header.
-    if (coverage(teal, 36, 805, 155, 33) > 0.8
-            and coverage(teal, 90, 401, 285, 19) > 0.65):
+    # Result screens share a weapon statistics header and either split actions or one Back button.
+    back = cv2.inRange(hsv, (85, 30, 110), (110, 255, 255))
+    if (coverage(teal, 90, 401, 285, 19) > 0.65
+            and (coverage(teal, 36, 805, 155, 33) > 0.8
+                 or coverage(back, 133, 820, 200, 40) > 0.45)):
         banner = hsv[112:133, 112:352]
         for state, lower, upper in (
             ("battle_won", (6, 110, 65), (22, 255, 255)),

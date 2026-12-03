@@ -11,8 +11,8 @@ import numpy as np
 
 from capture_screen import capture_png
 from detect_screen import FIVE_CENTERS, detect_with_slots
-from card_selection import DAMAGE_TYPES, choose_identified, classify_cards
-from identify_weapons import identify
+from card_selection import choose_identified, classify_cards
+from identify_weapons import identify, preference_choices
 
 
 # Centers in the detector's 466 x 1000 portrait layout.
@@ -126,14 +126,14 @@ def main():
     parser.add_argument("--stop-on-result", action="store_true",
                         help="exit polling after two matching battle results")
     parser.add_argument("--interval", type=float, default=2, help="seconds between checks")
-    parser.add_argument("--prefer", action="append", default=[], choices=sorted(DAMAGE_TYPES),
+    parser.add_argument("--prefer", action="append", default=[], choices=preference_choices(),
                         help="raise matching new weapons; repeatable")
-    parser.add_argument("--avoid", action="append", default=[], choices=sorted(DAMAGE_TYPES),
+    parser.add_argument("--avoid", action="append", default=[], choices=preference_choices(),
                         help="lower matching new weapons; repeatable")
     args = parser.parse_args()
     prefer, avoid = set(args.prefer), set(args.avoid)
     if prefer & avoid:
-        parser.error("a damage type cannot be both preferred and avoided")
+        parser.error("a preference value cannot be both preferred and avoided")
     if args.stop_on_result and not args.loop:
         parser.error("--stop-on-result requires --loop")
     if not math.isfinite(args.interval) or args.interval <= 0:

@@ -62,14 +62,14 @@ The command reads titles only on cards marked New and matches them exactly. A sk
 not treated as a weapon merely because its title contains a weapon name. An unreadable new
 weapon is reported as `unknown`.
 
-`--prefer` and `--avoid` are now active for identified new weapons. They accept the damage
-types above and may be repeated. A preferred weapon is chosen when it is offered. If none is
-offered, other new weapons rank below ordinary cards instead of being selected as substitutes.
-Avoided weapons also rank below ordinary cards. Purple, combination, and chain cards remain higher.
+`--prefer` and `--avoid` accept the five damage types and weapon traits such as `drone`,
+`explosion`, `piercing`, and `summon`. They may be repeated. A weapon matching any preferred
+value is chosen ahead of every other card class when offered. If none is offered, other new weapons rank below ordinary cards
+instead of being selected as substitutes. Avoided values outrank preferred values.
 
-Challenge-mode failure does not yet match the existing `battle_lost` screen. Phase 3 will
-add that result screen so `--stop-on-result` can exit after a confirmed challenge loss.
-A challenge-failure screenshot is still required before implementation.
+The challenge-failure screen is recognized as `battle_lost`, including its single Back button.
+After two consecutive confirmations, `--stop-on-result` exits. A challenge-victory screenshot
+is still needed before that screen can be validated separately.
 
 ## Project status
 
