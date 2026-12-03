@@ -64,13 +64,38 @@ weapon is reported as `unknown`.
 
 `--prefer` and `--avoid` accept the five damage types and weapon traits such as `drone`,
 `explosion`, `piercing`, and `summon`. They may be repeated. A weapon matching any preferred
-value is chosen ahead of every other card class when offered. If none is offered, other new weapons rank below ordinary cards
-instead of being selected as substitutes. Avoided values outrank preferred values.
+value is chosen ahead of every other card class when offered. If none is offered, other new
+weapons rank below ordinary cards instead of being selected as substitutes. Avoided values
+outrank preferred values.
 
 The challenge-failure screen is recognized as `battle_lost`, including its single Back button.
 After two consecutive confirmations, `--stop-on-result` exits. A separate challenge-victory
 screenshot has not been captured, but its gold title matches the validated victory screen and
 its Back button matches the validated challenge-failure screen.
+
+## Phase 4 (planned): stage preferences
+
+Phase 4 reads the stage number on a normal or elite battle-start screen and applies preferences
+maintained by the author. Challenge mode continues to use only the current command options.
+
+Stage rules stay in a separate local file. `data/weapons.json` remains the weapon database.
+Each entry records `normal` or `elite`, the stage number, and repeatable `prefer` and `avoid`
+values. Those values use the existing damage types and weapon traits. The same number can have
+different rules in the two modes. An empty file preserves the current behavior.
+
+The number is read only after the screen is already `battle_ready`. It is not read during battle
+or card selection. Each return to the start screen reads the current stage again, so consecutive
+stages do not reuse the previous preference. Command options override the stage file, so a daily
+bonus can be applied temporarily. A preferred new weapon still outranks every other card class;
+when none is offered, other new weapons rank below ordinary cards. Avoided values outrank
+preferred values. Preferences do not reorder purple, combination, and chain cards.
+
+If the number cannot be read or the stage has no entry, the script starts the battle without
+guessing a preference and without stopping. Phase 4 does not select stages, navigate the stage
+map, calculate damage or card value, or add challenge stages to the file.
+
+Normal and elite start screenshots are still needed before implementation, to confirm the number's
+position, its text, and how the two modes are distinguished.
 
 ## Project status
 
@@ -78,6 +103,7 @@ Phase 1 has passed device validation. Phase 2 is in progress. The author complet
 battle on the target device using priority selection. Combination cards have been checked
 in screenshot replay; live selection of that category is not yet confirmed. New weapon
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
+Phase 4 is planned and has not started.
 
 ## Capture one screenshot
 
