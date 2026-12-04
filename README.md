@@ -109,6 +109,19 @@ During `--loop`, each new battle-start screen reads `data/stages.json`. Normal s
 priority. Command options replace the saved rule for that run. Start polling on the stage screen
 so the rule is known before the first card choice. Challenge mode never matches this file.
 
+## Phase 5 (planned): run records
+
+The first step records the key path of one battle. It does not change card priority or add new
+exits.
+
+The terminal omits polling heartbeats and repeated waits. It keeps the battle start, the active
+preferences, each three-card choice, each five-card draw and claim, and the battle result or a
+manual stop. The same events are written to one log file for that battle.
+
+Log files go in `logs/`. The directory is ignored by Git and is not used for screenshots, so it
+does not store the player name or resource counts. A new battle start creates another log file.
+Card scoring and the stamina-shortage exit come later and are not part of this step.
+
 ## Project status
 
 Phase 1 has passed device validation. Phase 2 is in progress. The author completed a full
@@ -117,6 +130,7 @@ in screenshot replay; live selection of that category is not yet confirmed. New 
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
 Phase 4 is complete. Stage identification and saved preferences passed device testing,
 including consecutive stages and elite stages. Command overrides are verified offline.
+Phase 5 is planned. Its first step, key-path run records, has not started.
 
 ## Capture one screenshot
 
