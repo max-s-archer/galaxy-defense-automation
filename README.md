@@ -130,7 +130,7 @@ in screenshot replay; live selection of that category is not yet confirmed. New 
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
 Phase 4 is complete. Stage identification and saved preferences passed device testing,
 including consecutive stages and elite stages. Command overrides are verified offline.
-Phase 5 is planned. Its first step, key-path run records, has not started.
+Phase 5 is in progress. Key-path run records passed one live battle.
 
 ## Capture one screenshot
 

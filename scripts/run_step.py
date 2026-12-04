@@ -5,6 +5,8 @@ import math
 import secrets
 import subprocess
 import time
+from datetime import datetime
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -18,6 +20,30 @@ from identify_weapons import identify, preference_choices
 
 # Centers in the detector's 466 x 1000 portrait layout.
 DRAW_STATES = ("five_cards", "five_cards_draw_again")
+LOG_DIR = Path(__file__).parents[1] / "logs"
+
+
+class RunLog:
+    """Write one battle's key-path events to the terminal and a log file."""
+
+    def __init__(self):
+        self.file = None
+
+    def start(self):
+        LOG_DIR.mkdir(exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        self.file = LOG_DIR / f"battle-{stamp}.log"
+        self.event("Battle log started")
+
+    def event(self, message):
+        print(message, flush=True)
+        if self.file is not None:
+            with self.file.open("a", encoding="utf-8") as log:
+                log.write(message + "\n")
+
+    def stop(self):
+        if self.file is not None:
+            self.event("Stopped")
 
 
 def observe():
@@ -28,16 +54,18 @@ def observe():
     return state, image, slots
 
 
-def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset()):
+def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset(), log=None):
     target = None
     if state in DRAW_STATES and slots:
         index = secrets.choice(slots)
         target = FIVE_CENTERS[index]
-        print(f"{state}: random card {index + 1}")
+        message = f"{state}: random card {index + 1}"
     elif state == "five_cards_claim":
         target = (233, 920)
+        message = "five_cards_claim"
     elif state == "battle_ready":
         target = (233, 840)
+        message = "battle_ready: start"
     if state == "three_cards":
         if prefer or avoid:
             entries = identify(image)
@@ -49,13 +77,20 @@ def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset()):
             labels = classify_cards(image)
             index = choose_identified([(label, None) for label in labels])
         if index is None:
-            print(f"{state}: {', '.join(labels)} -> wait: no tap")
+            message = f"{state}: {', '.join(labels)} -> wait: no tap"
+            if log:
+                log.event(message)
+            else:
+                print(message, flush=True)
             return
         target = ((82, 233, 383)[index], 525)
-        print(f"{state}: {', '.join(labels)} -> card {index + 1} ({labels[index]})")
+        message = f"{state}: {', '.join(labels)} -> card {index + 1} ({labels[index]})"
     if target is None:
-        print(f"{state}: no tap")
         return
+    if log:
+        log.event(message)
+    else:
+        print(message, flush=True)
     height, width = image.shape[:2]
     x = round(target[0] * width / 466)
     y = round(target[1] * height / 1000)
@@ -67,25 +102,23 @@ def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset()):
     print(f"{state}: sent tap ({x}, {y})")
 
 
-def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=frozenset()):
+def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=frozenset(), log=None):
     last_action = None
     wait_frames = 0
     repeats = 0
-    round_number = 0
     previous_state = None
     reported_result = None
     start_sent = False
     active_prefer, active_avoid = set(prefer), set(avoid)
+    log = log or RunLog()
     while True:
         state, image, slots = observe()
-        round_number += 1
-        print(f"[poll {round_number}] {state}", flush=True)
         if state in ("battle_won", "battle_lost"):
             start_sent = False
             if not prefer and not avoid:
                 active_prefer, active_avoid = set(), set()
             if state == previous_state and state != reported_result:
-                print(f"Result: {state}", flush=True)
+                log.event(f"Result: {state}")
                 reported_result = state
                 if stop_on_result:
                     return
@@ -93,16 +126,15 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
             repeats = wait_frames = 0
         elif state == "battle_ready":
             if not start_sent:
+                log.start()
                 active_prefer, active_avoid, message = resolve_preferences(
                     read_stage(image), prefer, avoid)
-                print(message, flush=True)
-                act(state, image, dry_run, slots, active_prefer, active_avoid)
+                log.event(message)
+                act(state, image, dry_run, slots, active_prefer, active_avoid, log)
                 start_sent = True
             last_action = reported_result = None
             repeats = wait_frames = 0
         elif state not in (*DRAW_STATES, "five_cards_claim", "three_cards"):
-            if wait_frames == 0:
-                print(f"{state}: no tap")
             wait_frames += 1
             # A single unrecognized animation frame can interrupt a selection.
             if wait_frames >= 2:
@@ -115,13 +147,13 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
             wait_frames = 0
             # Back-to-back level-ups can present another choice between polls.
             if state == "three_cards" or state != last_action:
-                act(state, image, dry_run, slots, active_prefer, active_avoid)
+                act(state, image, dry_run, slots, active_prefer, active_avoid, log)
                 last_action = state
                 repeats = 0
             else:
                 repeats += 1
                 if repeats == 3:
-                    print(f"{state}: still visible after 3 checks. Check the phone.")
+                    log.event(f"{state}: still visible after 3 checks. Check the phone.")
         previous_state = state
         time.sleep(interval)
 
@@ -147,7 +179,11 @@ def main():
         parser.error("--interval must be a finite positive number")
     try:
         if args.loop:
-            poll(args.interval, args.dry_run, args.stop_on_result, prefer, avoid)
+            battle_log = RunLog()
+            try:
+                poll(args.interval, args.dry_run, args.stop_on_result, prefer, avoid, battle_log)
+            except KeyboardInterrupt:
+                battle_log.stop()
         else:
             state, image, slots = observe()
             act(state, image, args.dry_run, slots, prefer, avoid)
