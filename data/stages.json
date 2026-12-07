@@ -152,8 +152,8 @@
             "mode": "normal",
             "number": 15,
             "prefer": [
-                "physical",
-                "energy"
+                "energy",
+                "physical"
             ],
             "avoid": [
                 "fire",
@@ -237,7 +237,10 @@
             "mode": "elite",
             "number": 8,
             "prefer": [
-
+                "physical",
+                "electric",
+                "fire",
+                "energy"
             ],
             "avoid": [
 
