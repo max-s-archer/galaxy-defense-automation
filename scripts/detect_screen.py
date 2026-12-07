@@ -51,6 +51,11 @@ def detect_with_slots(image):
             if cv2.countNonZero(mask) > 0.7 * mask.size:
                 return state, ()
 
+    # The stamina purchase popup combines its teal title with a yellow action button.
+    if (coverage(yellow, 50, 478, 155, 38) > 0.65
+            and coverage(teal, 120, 250, 230, 36) > 0.08):
+        return "stamina_shortage", ()
+
     # Card colors vary. Check the horizontal edges of all three title bands and card bottoms.
     def card_edge(x, y):
         above = frame[y-3, x:x+100]

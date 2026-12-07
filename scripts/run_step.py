@@ -124,6 +124,11 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
                     return
             last_action = None
             repeats = wait_frames = 0
+        elif state == "stamina_shortage":
+            if state == previous_state:
+                log.event("Result: stamina_shortage")
+                return
+            repeats = wait_frames = 0
         elif state == "battle_ready":
             if not start_sent:
                 log.start()

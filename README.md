@@ -69,9 +69,8 @@ weapons rank below ordinary cards instead of being selected as substitutes. Avoi
 outrank preferred values.
 
 The challenge-failure screen is recognized as `battle_lost`, including its single Back button.
-After two consecutive confirmations, `--stop-on-result` exits. A separate challenge-victory
-screenshot has not been captured, but its gold title matches the validated victory screen and
-its Back button matches the validated challenge-failure screen.
+After two consecutive confirmations, `--stop-on-result` exits. The challenge-victory screen is
+recognized as `battle_won`; it has the gold victory title and one Back button.
 
 ## Phase 4: stage preferences
 
@@ -118,9 +117,13 @@ The terminal omits polling heartbeats and repeated waits. It keeps the battle st
 preferences, each three-card choice, each five-card draw and claim, and the battle result or a
 manual stop. The same events are written to one log file for that battle.
 
+Two consecutive stamina-purchase screens exit immediately, even without `--stop-on-result`.
+The script records `Result: stamina_shortage` and does not tap the popup. This exit passed
+device testing.
+
 Log files go in `logs/`. The directory is ignored by Git and is not used for screenshots, so it
 does not store the player name or resource counts. A new battle start creates another log file.
-Card scoring and the stamina-shortage exit come later and are not part of this step.
+Card scoring comes later and is not part of this step.
 
 ## Project status
 
