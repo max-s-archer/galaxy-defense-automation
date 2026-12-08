@@ -108,7 +108,7 @@ During `--loop`, each new battle-start screen reads `data/stages.json`. Normal s
 priority. Command options replace the saved rule for that run. Start polling on the stage screen
 so the rule is known before the first card choice. Challenge mode never matches this file.
 
-## Phase 5 (planned): run records
+## Phase 5: run records
 
 The first step records the key path of one battle. It does not change card priority or add new
 exits.
@@ -137,7 +137,7 @@ in screenshot replay; live selection of that category is not yet confirmed. New 
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
 Phase 4 is complete. Stage identification and saved preferences passed device testing,
 including consecutive stages and elite stages. Command overrides are verified offline.
-Phase 5 is in progress. Key-path records, the stamina exit, and card scoring passed device testing.
+Phase 5 is complete. Key-path records, the stamina exit, and card scoring passed device testing.
 
 ## Capture one screenshot
 
