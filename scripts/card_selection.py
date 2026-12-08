@@ -47,27 +47,27 @@ def weapon_keys(weapon):
     return {weapon["damage_type"], *weapon.get("traits", ())}
 
 
-def choose_identified(entries, prefer=(), avoid=()):
-    """Choose from (category, weapon) entries without changing fixed card classes."""
-    prefer, avoid = set(prefer), set(avoid)
-    ranks = []
-    for category, weapon in entries:
-        if category not in PRIORITY:
-            return None
-        if category != "new_weapon":
-            ranks.append({"purple": 1, "combo": 2, "chain": 3, "ordinary": 5}[category])
-            continue
-        if weapon is None:
-            # Keep the normal new-weapon rank unless a preference requires known weapon data.
-            ranks.append(6 if prefer else 4)
-            continue
-        keys = weapon_keys(weapon)
-        if keys & avoid:
-            ranks.append(7)
-        elif prefer and not keys & prefer:
-            ranks.append(6)
-        elif keys & prefer:
-            ranks.append(0)
-        else:
-            ranks.append(4)
-    return min(range(len(ranks)), key=lambda index: (ranks[index], index))
+def card_score(category, weapon, major=(), minor=(), avoid=()):
+    """Score one card. Minor points stay within a ten-point class band."""
+    major, minor, avoid = set(major), set(minor), set(avoid)
+    if category not in PRIORITY:
+        return None
+    if category != "new_weapon":
+        return {"purple": 40, "combo": 30, "chain": 20, "ordinary": 10}[category]
+    if weapon is None:
+        return 0 if major else 15
+    keys = weapon_keys(weapon)
+    if keys & avoid:
+        return -100
+    if keys & major:
+        return 50 + min(9, len(keys & minor))
+    return 0
+
+
+def choose_identified(entries, major=(), minor=(), avoid=()):
+    """Choose the highest-scoring card. Equal scores keep the leftmost card."""
+    scores = [card_score(category, weapon, major, minor, avoid) for category, weapon in entries]
+    if None in scores:
+        return None
+    best = max(scores)
+    return scores.index(best)

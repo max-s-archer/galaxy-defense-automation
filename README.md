@@ -123,7 +123,11 @@ device testing.
 
 Log files go in `logs/`. The directory is ignored by Git and is not used for screenshots, so it
 does not store the player name or resource counts. A new battle start creates another log file.
-Card scoring comes later and is not part of this step.
+Card scores use fixed ten-point bands: a matching new weapon scores 50, purple 40, combination
+30, chain 20, and ordinary 10. A new weapon that misses the requested values scores 0. An avoided
+weapon scores -100. `--minor` adds one point inside the current band and cannot cross into the
+next band. Equal scores still choose the leftmost card. Existing `prefer` values are major
+preferences, so current stage behavior stays unchanged. Skill-card content is not scored yet.
 
 ## Project status
 
@@ -133,7 +137,7 @@ in screenshot replay; live selection of that category is not yet confirmed. New 
 recognition and automatic battle start are ready for device testing. Phase 3 is complete.
 Phase 4 is complete. Stage identification and saved preferences passed device testing,
 including consecutive stages and elite stages. Command overrides are verified offline.
-Phase 5 is in progress. Key-path run records passed one live battle.
+Phase 5 is in progress. Key-path records, the stamina exit, and card scoring passed device testing.
 
 ## Capture one screenshot
 

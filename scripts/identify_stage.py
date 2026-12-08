@@ -38,27 +38,29 @@ def read_stage(image):
 
 
 def stage_preferences(mode, number):
-    """Return the saved preference lists, or ``None`` when the stage has no entry."""
+    """Return major, minor, and avoid lists, or ``None`` when no entry exists."""
     data = json.loads((ROOT / "data" / "stages.json").read_text())
     for item in data["stages"]:
         if item["mode"] == mode and item["number"] == number:
-            return list(item["prefer"]), list(item["avoid"])
+            major = list(item.get("major", item.get("prefer", ())))
+            return major, list(item.get("minor", ())), list(item["avoid"])
     return None
 
 
 def resolve_preferences(stage, command_prefer=(), command_avoid=()):
-    """Return effective preferences and the one-line decision."""
+    """Return effective score bands and the one-line decision."""
     label = "unknown" if stage is None else f"{stage[0]} {stage[1]}"
     if command_prefer or command_avoid:
-        return set(command_prefer), set(command_avoid), (
+        return list(command_prefer), [], list(command_avoid), (
             f"{label}: command preferences override stage rules")
     if stage is None:
-        return set(), set(), "stage unknown: no stage preference"
+        return [], [], [], "stage unknown: no stage preference"
     rule = stage_preferences(*stage)
-    if not rule or not (rule[0] or rule[1]):
-        return set(), set(), f"{label}: no stage preference"
-    return set(rule[0]), set(rule[1]), (
-        f"{label}: prefer {', '.join(rule[0]) or 'none'}; avoid {', '.join(rule[1]) or 'none'}")
+    if not rule or not (rule[0] or rule[1] or rule[2]):
+        return [], [], [], f"{label}: no stage preference"
+    return rule[0], rule[1], rule[2], (
+        f"{label}: major {', '.join(rule[0]) or 'none'}; "
+        f"minor {', '.join(rule[1]) or 'none'}; avoid {', '.join(rule[2]) or 'none'}")
 
 
 def _selected_mode(frame):

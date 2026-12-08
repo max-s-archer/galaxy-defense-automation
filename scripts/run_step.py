@@ -13,7 +13,7 @@ import numpy as np
 
 from capture_screen import capture_png
 from detect_screen import FIVE_CENTERS, detect_with_slots
-from card_selection import choose_identified, classify_cards
+from card_selection import card_score, choose_identified, classify_cards
 from identify_stage import read_stage, resolve_preferences
 from identify_weapons import identify, preference_choices
 
@@ -54,7 +54,7 @@ def observe():
     return state, image, slots
 
 
-def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset(), log=None):
+def act(state, image, dry_run, slots, major=(), minor=(), avoid=(), log=None):
     target = None
     if state in DRAW_STATES and slots:
         index = secrets.choice(slots)
@@ -67,15 +67,19 @@ def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset(), log
         target = (233, 840)
         message = "battle_ready: start"
     if state == "three_cards":
-        if prefer or avoid:
+        if major or minor or avoid:
             entries = identify(image)
-            labels = [f"{category}:{weapon['damage_type']}" if weapon else
-                      ("new_weapon:unknown" if category == "new_weapon" else category)
-                      for category, weapon in entries]
-            index = choose_identified(entries, prefer, avoid)
+            index = choose_identified(entries, major, minor, avoid)
         else:
             labels = classify_cards(image)
-            index = choose_identified([(label, None) for label in labels])
+            entries = [(label, None) for label in labels]
+            index = choose_identified(entries)
+        labels = []
+        for category, weapon in entries:
+            label = (f"{category}:{weapon['damage_type']}" if weapon else
+                     ("new_weapon:unknown" if category == "new_weapon" else category))
+            score = card_score(category, weapon, major, minor, avoid)
+            labels.append(f"{label} {score}")
         if index is None:
             message = f"{state}: {', '.join(labels)} -> wait: no tap"
             if log:
@@ -102,21 +106,21 @@ def act(state, image, dry_run, slots, prefer=frozenset(), avoid=frozenset(), log
     print(f"{state}: sent tap ({x}, {y})")
 
 
-def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=frozenset(), log=None):
+def poll(interval, dry_run, stop_on_result=False, major=(), minor=(), avoid=(), log=None):
     last_action = None
     wait_frames = 0
     repeats = 0
     previous_state = None
     reported_result = None
     start_sent = False
-    active_prefer, active_avoid = set(prefer), set(avoid)
+    active_major, active_minor, active_avoid = list(major), list(minor), list(avoid)
     log = log or RunLog()
     while True:
         state, image, slots = observe()
         if state in ("battle_won", "battle_lost"):
             start_sent = False
-            if not prefer and not avoid:
-                active_prefer, active_avoid = set(), set()
+            if not major and not minor and not avoid:
+                active_major, active_minor, active_avoid = [], [], []
             if state == previous_state and state != reported_result:
                 log.event(f"Result: {state}")
                 reported_result = state
@@ -132,10 +136,10 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
         elif state == "battle_ready":
             if not start_sent:
                 log.start()
-                active_prefer, active_avoid, message = resolve_preferences(
-                    read_stage(image), prefer, avoid)
+                active_major, active_minor, active_avoid, message = resolve_preferences(
+                    read_stage(image), major, avoid)
                 log.event(message)
-                act(state, image, dry_run, slots, active_prefer, active_avoid, log)
+                act(state, image, dry_run, slots, active_major, active_minor, active_avoid, log)
                 start_sent = True
             last_action = reported_result = None
             repeats = wait_frames = 0
@@ -152,7 +156,7 @@ def poll(interval, dry_run, stop_on_result=False, prefer=frozenset(), avoid=froz
             wait_frames = 0
             # Back-to-back level-ups can present another choice between polls.
             if state == "three_cards" or state != last_action:
-                act(state, image, dry_run, slots, active_prefer, active_avoid, log)
+                act(state, image, dry_run, slots, active_major, active_minor, active_avoid, log)
                 last_action = state
                 repeats = 0
             else:
@@ -172,12 +176,15 @@ def main():
     parser.add_argument("--interval", type=float, default=2, help="seconds between checks")
     parser.add_argument("--prefer", action="append", default=[], choices=preference_choices(),
                         help="raise matching new weapons; repeatable")
+    parser.add_argument("--minor", action="append", default=[], choices=preference_choices(),
+                        help="add one point within the matching weapon band; repeatable")
     parser.add_argument("--avoid", action="append", default=[], choices=preference_choices(),
                         help="lower matching new weapons; repeatable")
     args = parser.parse_args()
-    prefer, avoid = set(args.prefer), set(args.avoid)
-    if prefer & avoid:
-        parser.error("a preference value cannot be both preferred and avoided")
+    major, minor, avoid = args.prefer, args.minor, args.avoid
+    overlap = (set(major) & set(minor)) | (set(major) & set(avoid)) | (set(minor) & set(avoid))
+    if overlap:
+        parser.error("a preference value cannot be repeated across score bands")
     if args.stop_on_result and not args.loop:
         parser.error("--stop-on-result requires --loop")
     if not math.isfinite(args.interval) or args.interval <= 0:
@@ -186,12 +193,12 @@ def main():
         if args.loop:
             battle_log = RunLog()
             try:
-                poll(args.interval, args.dry_run, args.stop_on_result, prefer, avoid, battle_log)
+                poll(args.interval, args.dry_run, args.stop_on_result, major, minor, avoid, battle_log)
             except KeyboardInterrupt:
                 battle_log.stop()
         else:
             state, image, slots = observe()
-            act(state, image, args.dry_run, slots, prefer, avoid)
+            act(state, image, args.dry_run, slots, major, minor, avoid)
     except KeyboardInterrupt:
         print("Stopped.")
     except (OSError, ValueError, subprocess.SubprocessError, cv2.error) as error:
