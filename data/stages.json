@@ -245,6 +245,18 @@
             "avoid": [
 
             ]
+        },
+        {
+            "mode": "elite",
+            "number": 9,
+            "prefer": [
+                "physical",
+                "fire",
+                "force-field"
+            ],
+            "avoid": [
+
+            ]
         }
     ]
 }
