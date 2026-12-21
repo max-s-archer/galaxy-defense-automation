@@ -131,41 +131,15 @@ preferences, so current stage behavior stays unchanged. Skill-card content is no
 
 ## Phase 6 - Standalone Android app
 
-**Draft for author review.** Deliver an installable APK that runs on the phone without a
-computer, USB cable, or USB or wireless debugging during normal use. The initial validation
-target is the Samsung Galaxy S23 Ultra running Android 16. The repository root will be the
-Android project root. The existing Python tools and screenshot samples serve as a regression
-reference.
+**Draft for author review.** Deliver an installable APK that runs on the Samsung Galaxy S23 Ultra
+running Android 16 without a computer, USB cable, or USB or wireless debugging during normal use.
+The repository root will be the Android project root. The basic interaction and acceptance
+boundaries are defined in [Phase 6 Interaction](docs/phase-6-interaction.md).
 
-### On-device flow
-
-1. Open Galaxy Defense and leave it on the battle-ready screen. After the app is installed and its required permissions are granted, the floating ball appears. The app must not start a run on installation or permission changes.
-2. Tap the persistent floating ball to open a small debug panel with Start, Stop, the current
-   run status, and recent run events.
-3. Tap Start in the panel. The app recognizes the battle-ready screen and presses the game's
-   Start Battle button. During battle, it applies the existing selection rules as supported
-   screens appear. Collapsing the panel keeps the current run active. Stop ends the run and
-   keeps the ball available for a later start. The detailed controls for closing the ball are
-   to be decided; closing it must not leave an active run without a visible status indicator.
-
-### Scope and acceptance
-
-- Carry over three-card scoring, five-card draws and reward claims, weapon and stage
-  preferences, battle result detection, the stamina-shortage exit, and key run records.
-  Four-card draws are deferred.
-- Preserve the wait behavior on unrecognized screens. Do not take game actions while Galaxy
-  Defense is not in the foreground, including when another app is open or the screen is locked.
-  Returning to the game requires a new Start action. After Stop, the app stops taking game
-  actions and shows the stopped status in the panel.
-- On the target device, with debugging disabled, verify a full run from the battle-ready
-  screen through the result, including the floating controls and run record. Verify manual
-  Stop and the stamina-shortage exit separately. Verify three-card selection, five-card draws
-  and reward claims, and saved stage preferences in actual runs; use different runs when one
-  run does not cover them. Verify both battle_won and battle_lost, or explicitly defer any
-  uncovered result. Use existing screenshot samples to compare recognition and selection with
-  the desktop scripts.
-- The default behavior after a result (stop or stay ready for the next battle), the detailed
-  debug panel contents, and technical choices are to be decided.
+The app uses a user-controlled persistent floating ball and a small debug panel. One Start
+action runs one battle from the battle-ready screen. A result, Stop action, stamina shortage,
+app switch, or screen lock ends automation. Three-card selection, five-card draws, weapon and
+stage preferences, result detection, and run records carry over. Four-card draws remain deferred.
 
 ## Project status
 
@@ -176,7 +150,7 @@ recognition and automatic battle start are ready for device testing. Phase 3 is 
 Phase 4 is complete. Stage identification and saved preferences passed device testing,
 including consecutive stages and elite stages. Command overrides are verified offline.
 Phase 5 is complete. Key-path records, the stamina exit, and card scoring passed device testing.
-Phase 6 is a draft awaiting author review. Implementation has yet to begin.
+Phase 6 interaction is documented and implementation has yet to begin.
 
 ## Capture one screenshot
 
